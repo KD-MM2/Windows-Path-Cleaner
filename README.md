@@ -154,11 +154,11 @@ If issues occur after running the script:
 1. **Use backup** (if created):
 ```powershell
 # Restore User PATH
-$userBackup = Get-Content "PATH_Backup_<timestamp>\USER_PATH.txt"
+$userBackup = (Get-Content -Raw "PATH_Backup_<timestamp>\USER_PATH.txt").Trim()
 [Environment]::SetEnvironmentVariable("PATH", $userBackup, "User")
 
 # Restore System PATH
-$systemBackup = Get-Content "PATH_Backup_<timestamp>\SYSTEM_PATH.txt"
+$systemBackup = (Get-Content -Raw "PATH_Backup_<timestamp>\SYSTEM_PATH.txt").Trim()
 [Environment]::SetEnvironmentVariable("PATH", $systemBackup, "Machine")
 ```
 
@@ -345,11 +345,11 @@ Nếu có vấn đề sau khi chạy script:
 1. **Sử dụng backup** (nếu đã tạo):
 ```powershell
 # Khôi phục User PATH
-$userBackup = Get-Content "PATH_Backup_<timestamp>\USER_PATH.txt"
+$userBackup = (Get-Content -Raw "PATH_Backup_<timestamp>\USER_PATH.txt").Trim()
 [Environment]::SetEnvironmentVariable("PATH", $userBackup, "User")
 
 # Khôi phục System PATH  
-$systemBackup = Get-Content "PATH_Backup_<timestamp>\SYSTEM_PATH.txt"
+$systemBackup = (Get-Content -Raw "PATH_Backup_<timestamp>\SYSTEM_PATH.txt").Trim()
 [Environment]::SetEnvironmentVariable("PATH", $systemBackup, "Machine")
 ```
 
